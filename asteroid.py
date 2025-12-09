@@ -7,7 +7,6 @@ from logger import log_event
 
 class Asteroid(CircleShape):
     def __init__(self, x, y, radius):
-        print(f"New astroid at {x},{y} @ {radius}")
         super().__init__(x, y, radius)
 
     def split(self):
@@ -21,7 +20,6 @@ class Asteroid(CircleShape):
         asteroid_1_vector = self.velocity.rotate(new_angle)
         asteroid_2_vector = self.velocity.rotate(-new_angle)
         new_radius = self.radius - ASTEROID_MIN_RADIUS
-        print(f"calling Asteroid({self.position}, {new_radius})")
         asteroid_1 = Asteroid(self.position.x, self.position.y, new_radius)
         asteroid_2 = Asteroid(self.position.x, self.position.y, new_radius)
         asteroid_1.velocity += asteroid_1_vector * 1.2
