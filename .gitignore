@@ -1,5 +1,6 @@
 # Project files to ignore
 game_state.jsonl
+game_events.jsonl
 
 # Python-generated files
 __pycache__/
