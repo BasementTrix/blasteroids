@@ -1,6 +1,8 @@
 import pygame
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT
 from player import Player
+from asteroid import Asteroid
+from asteroidfield import AsteroidField
 from logger import log_state
 
 
@@ -13,11 +15,17 @@ def main():
     game_clock = pygame.time.Clock()
     dt = 0
 
-    updatable  = pygame.sprite.Group()
-    drawable  = pygame.sprite.Group()
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+    asteroids = pygame.sprite.Group()
+
     # Player is the name of the class, not an instance of it
     # This must be done before any Player objects are created
     Player.containers = (updatable, drawable)
+    Asteroid.containers = (updatable, drawable, asteroids)
+    AsteroidField.containers = updatable
+
+    asteroid_field = AsteroidField()
 
     player_x = SCREEN_WIDTH / 2
     player_y = SCREEN_HEIGHT / 2
